@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Love ❤️</title>
+
+  <style>
+    body {
+      background-color: #ffdde1;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #e60073;
+      margin-top: 80px;
+      font-size: 40px;
+    }
+
+    p {
+      font-size: 22px;
+      color: #333;
+      margin-top: 20px;
+    }
+
+    .top-heart {
+      font-size: 60px;
+      margin-top: 20px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 50%;
+      margin-top: 20px;
+      box-shadow: 0 0 20px pink;
+    }
+
+    /* HEART ANIMATION */
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-700px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .flying-heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 30px;
+      animation: floatHeart 6s linear forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-heart">❤️</div>
+
+  <h1>I Love You ❤️ Mama</h1>
+
+  <!-- PHOTO -->
+  <img src="love.jpg" alt="My Love">
+
+  <p>உன்னை பார்த்த முதல் நொடியிலிருந்து, என் இதயம் உன் பக்கம் தான் 💘</p>
+
+  <!-- AUDIO -->
+  <audio id="myaudio" loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- CLICK TO PLAY SONG -->
+  <script>
+    document.body.addEventListener("click", function () {
+      document.getElementById("myaudio").play();
+    });
+  </script>
+
+  <!-- HEART ANIMATION SCRIPT -->
+  <script>
+    setInterval(function () {
+      var heart = document.createElement("div");
+      heart.className = "flying-heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(function () {
+        heart.remove();
+      }, 6000);
+    }, 800);
+  </script>
+
+</body>
+</html>
